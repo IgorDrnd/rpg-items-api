@@ -3,14 +3,14 @@ package com.igor.rpgapi.exception;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.util.Map;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -32,5 +32,22 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resposta);
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, Object>> tratarErroRequisicao(
+            ResponseStatusException ex) {
+
+        int status = ex.getStatusCode().value();
+
+        Map<String, Object> resposta = Map.of(
+                "erro", "Erro na requisição",
+                "mensagens", List.of(ex.getReason() != null
+                        ? ex.getReason()
+                        : "Não foi possível realizar a operação"),
+                "status", status
+        );
+
+        return ResponseEntity.status(ex.getStatusCode()).body(resposta);
     }
 }

@@ -1,10 +1,11 @@
-
 package com.igor.rpgapi.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -30,6 +31,11 @@ public class Item {
     @NotNull(message = "O nível mínimo é obrigatório")
     @Min(value = 1, message = "O nível mínimo deve ser pelo menos 1")
     private Integer nivelMinimo;
+
+    @NotNull(message = "A categoria é obrigatória")
+    @ManyToOne
+    @JoinColumn(name = "categoria_id", nullable = false)
+    private Categoria categoria;
 
     public Item() {
     }
@@ -75,5 +81,13 @@ public class Item {
 
     public void setNivelMinimo(Integer nivelMinimo) {
         this.nivelMinimo = nivelMinimo;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
 }
